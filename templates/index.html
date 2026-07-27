@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Health Risk Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="header">
+
+        <h1>Student Health Risk Prediction</h1>
+
+        <p>
+            Enter your health and lifestyle information
+            to predict your health condition.
+        </p>
+
+    </div>
+
+
+    <form action="/predict"
+          method="POST">
+
+
+        <!-- SLEEP DURATION -->
+
+        <div class="form-group">
+
+            <label>
+                Sleep Duration (hours)
+            </label>
+
+            <input
+                type="number"
+                name="sleep_duration"
+                step="0.1"
+                min="0"
+                placeholder="Example: 7.5"
+                required
+            >
+
+        </div>
+
+
+        <!-- HEART RATE -->
+
+        <div class="form-group">
+
+            <label>
+                Heart Rate (BPM)
+            </label>
+
+            <input
+                type="number"
+                name="heart_rate"
+                min="30"
+                max="220"
+                placeholder="Example: 75"
+                required
+            >
+
+        </div>
+
+
+        <!-- BMI -->
+
+        <div class="form-group">
+
+            <label>
+                BMI
+            </label>
+
+            <input
+                type="number"
+                name="bmi"
+                step="0.1"
+                min="5"
+                max="60"
+                placeholder="Example: 22.5"
+                required
+            >
+
+        </div>
+
+
+        <!-- CALORIE EXPENDITURE -->
+
+        <div class="form-group">
+
+            <label>
+                Calorie Expenditure
+            </label>
+
+            <input
+                type="number"
+                name="calorie_expenditure"
+                step="0.1"
+                min="0"
+                placeholder="Example: 2200"
+                required
+            >
+
+        </div>
+
+
+        <!-- STEP COUNT -->
+
+        <div class="form-group">
+
+            <label>
+                Daily Step Count
+            </label>
+
+            <input
+                type="number"
+                name="step_count"
+                min="0"
+                placeholder="Example: 8000"
+                required
+            >
+
+        </div>
+
+
+        <!-- EXERCISE DURATION -->
+
+        <div class="form-group">
+
+            <label>
+                Exercise Duration (minutes)
+            </label>
+
+            <input
+                type="number"
+                name="exercise_duration"
+                step="0.1"
+                min="0"
+                placeholder="Example: 45"
+                required
+            >
+
+        </div>
+
+
+        <!-- WATER INTAKE -->
+
+        <div class="form-group">
+
+            <label>
+                Water Intake (liters)
+            </label>
+
+            <input
+                type="number"
+                name="water_intake"
+                step="0.1"
+                min="0"
+                placeholder="Example: 2.5"
+                required
+            >
+
+        </div>
+
+
+        <!-- DIET TYPE -->
+
+        <div class="form-group">
+
+            <label>
+                Diet Type
+            </label>
+
+            <select name="diet_type" required>
+
+                <option value="">
+                    Select Diet Type
+                </option>
+
+                <option value="veg">
+                    Vegetarian
+                </option>
+
+                <option value="non-veg">
+                    Non-Vegetarian
+                </option>
+
+                <option value="balanced">
+                    Balanced
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- STRESS LEVEL -->
+
+        <div class="form-group">
+
+            <label>
+                Stress Level
+            </label>
+
+            <select name="stress_level" required>
+
+                <option value="">
+                    Select Stress Level
+                </option>
+
+                <option value="low">
+                    Low
+                </option>
+
+                <option value="medium">
+                    Medium
+                </option>
+
+                <option value="high">
+                    High
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SLEEP QUALITY -->
+
+        <div class="form-group">
+
+            <label>
+                Sleep Quality
+            </label>
+
+            <select name="sleep_quality" required>
+
+                <option value="">
+                    Select Sleep Quality
+                </option>
+
+                <option value="poor">
+                    Poor
+                </option>
+
+                <option value="average">
+                    Average
+                </option>
+
+                <option value="good">
+                    Good
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- PHYSICAL ACTIVITY -->
+
+        <div class="form-group">
+
+            <label>
+                Physical Activity Level
+            </label>
+
+            <select
+                name="physical_activity_level"
+                required
+            >
+
+                <option value="">
+                    Select Activity Level
+                </option>
+
+                <option value="sedentary">
+                    Sedentary
+                </option>
+
+                <option value="moderate">
+                    Moderate
+                </option>
+
+                <option value="active">
+                    Active
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SMOKING ALCOHOL -->
+
+        <div class="form-group">
+
+            <label>
+                Smoking / Alcohol
+            </label>
+
+            <select
+                name="smoking_alcohol"
+                required
+            >
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="no">
+                    No
+                </option>
+
+                <option value="occasional">
+                    Occasional
+                </option>
+
+                <option value="yes">
+                    Yes
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- GENDER -->
+
+        <div class="form-group">
+
+            <label>
+                Gender
+            </label>
+
+            <select name="gender" required>
+
+                <option value="">
+                    Select Gender
+                </option>
+
+                <option value="female">
+                    Female
+                </option>
+
+                <option value="male">
+                    Male
+                </option>
+
+                <option value="other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SUBMIT BUTTON -->
+
+        <button type="submit">
+
+            Predict Health Condition
+
+        </button>
+
+
+    </form>
+
+
+    <!-- PREDICTION RESULT -->
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <p>
+
+            Your predicted health condition is:
+
+        </p>
+
+        <div class="prediction">
+
+            {{ prediction }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+    <div class="error">
+
+        <h3>Error</h3>
+
+        <p>
+            {{ error }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>
